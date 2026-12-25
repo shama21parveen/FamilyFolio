@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { @apply text-ink font-sans antialiased; }
+h1, h2, h3 { @apply font-display tracking-tight; }
+@layer components {
+  .btn { @apply inline-flex items-center justify-center rounded-lg px-5 py-2.5 font-semibold transition-colors; }
+  .btn-gold { @apply btn bg-gold text-deep hover:bg-[#d9b774]; }
+  .btn-dark { @apply btn bg-navy text-white hover:bg-deep; }
+  .field { @apply w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-ink outline-none focus:border-navy focus:ring-2 focus:ring-gold/60; }
+  .panel { @apply rounded-xl border border-slate-200 bg-white p-6; }
+}
+:focus-visible { outline: 2px solid #C9A45C; outline-offset: 2px; }
+@media print {
+  .no-print, header, footer { display: none !important; }
+  body { background: #fff; }
+}
+.spot { position: relative; overflow: hidden; transition: border-color .25s, box-shadow .25s; }
+.spot::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(201,164,92,.16), transparent 70%); }
+.spot:hover { border-color: #C9A45C; box-shadow: 0 14px 34px -22px rgba(11,31,51,.45); }
+.spot:hover::after { opacity: 1; }
