@@ -1,39 +1,132 @@
-# FamilyFolio
+<div align="center">
 
-Family investment tracker (MERN). Built by Shama Parveen. Demo data only, not financial advice.
+# 📊 FamilyFolio
 
-## Chalane ka tarika
+### Your family's wealth, in one clear view.
 
-Do terminal chahiye. Node.js 20.19 ya naya.
+*Papa's FD, Mummy's gold, your SIP: see it all on one dashboard.*
 
-**Terminal 1 (backend)**
+![React](https://img.shields.io/badge/React-18-0B1F33?logo=react)
+![Node.js](https://img.shields.io/badge/Node.js-Express_5-0B1F33?logo=nodedotjs)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-0B1F33?logo=mongodb)
+![Tailwind](https://img.shields.io/badge/Tailwind-CSS-0B1F33?logo=tailwindcss)
+![Three.js](https://img.shields.io/badge/Three.js-3D-C9A45C?logo=threedotjs)
+
+</div>
+
+<!-- Deploy ke baad: **Live demo:** https://your-app.vercel.app -->
+<!-- Screenshot docs/ folder mein daal kar: ![Dashboard](docs/dashboard.png) -->
+
+---
+
+## 💡 The problem
+
+A family's money usually sits in many places: bank deposits, mutual funds, shares, gold, bonds. It is hard to answer a simple question: **how much do we have, and is it growing?**
+
+FamilyFolio brings these records together. It tracks money; it does not buy, sell or move it.
+
+## ✨ Features
+
+| | Feature | What it does |
+|---|---|---|
+| 🔐 | **Secure accounts** | JWT login, bcrypt hashed passwords, strong password rules |
+| 👨‍👩‍👧 | **Family profiles** | Add and remove members; view one person or everyone |
+| 💰 | **Five asset types** | Mutual funds, shares, fixed deposits, gold, bonds |
+| 📈 | **Returns** | Invested amount, current value, profit or loss, XIRR |
+| 🍩 | **Allocation chart** | Animated donut showing where the money sits |
+| ⏳ | **FD maturities** | Upcoming maturity dates in order |
+| 🔎 | **Find quickly** | Search, filter and sort investments |
+| 📂 | **CSV import and export** | Add many entries at once |
+| 🖨️ | **PDF report** | Save the dashboard through the browser's print window |
+| 🎓 | **Guided tour** | Five-step tutorial and a guide page |
+| 🧪 | **Demo mode** | Try it with sample data, no account needed |
+| 🎨 | **Motion design** | 3D coin stacks, animated backgrounds, responsive layout |
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    U([User]) --> R[React + Vite]
+    R -->|REST with JWT| E[Express API]
+    E --> M[(MongoDB Atlas)]
+    R -.demo mode.-> L[(Browser storage)]
 ```
+
+## 🧮 How XIRR works here
+
+Money goes in on different dates, so a simple percentage can mislead. FamilyFolio treats each investment as money going out on its date and the total current value as money coming back today. It then finds the yearly rate that balances the two, using the bisection method (`utils/finance.js`).
+
+## 🚀 Run it locally
+
+You need **Node.js 20.19+** and a free MongoDB Atlas cluster.
+
+```bash
+# Terminal 1: backend
 cd server
 npm install
-copy .env.example .env      (Mac/Linux: cp .env.example .env)
-```
-`.env` mein apni MONGO_URI aur JWT_SECRET daalo, phir `npm run dev`.
+cp .env.example .env    # Windows: copy .env.example .env
+npm run dev
 
-JWT_SECRET banane ke liye:
-`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
-
-**Terminal 2 (frontend)**
-```
+# Terminal 2: frontend
 cd client
 npm install
 npm run dev
 ```
-Browser: http://localhost:5173
 
-## MongoDB Atlas
-1. Free cluster banao
-2. Database Access mein user aur password banao
-3. Network Access mein apna current IP add karo
-4. Connect > Drivers se connection string copy karo, `<password>` badlo aur `.net/` ke baad `familyfolio` likho
+Open http://localhost:5173
 
-## Deploy
-- Backend (Render): root `server`, build `npm install`, start `npm start`. Env mein MONGO_URI, JWT_SECRET, CLIENT_URL (Vercel URL, bina aakhri slash).
-- Frontend (Vercel): root `client`, env VITE_API_URL = `https://<render-url>/api`
-- Atlas Network Access mein Render ke liye access dena padega.
+| Variable (`server/.env`) | Value |
+|---|---|
+| `MONGO_URI` | Atlas connection string |
+| `JWT_SECRET` | A long random string |
+| `CLIENT_URL` | `http://localhost:5173` |
+| `PORT` | `5000` |
 
-`.env` kabhi GitHub par push nahi karna.
+If the frontend calls a deployed backend, set `VITE_API_URL=https://<your-api>/api` in `client/.env`.
+
+## 🔌 API
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/auth/signup`, `/api/auth/login` | Create account, log in |
+| GET, POST | `/api/members` | List and add members |
+| PUT, DELETE | `/api/members/:id` | Update and remove |
+| GET, POST | `/api/holdings` | List and add investments |
+| POST | `/api/holdings/bulk` | CSV import |
+| PUT, DELETE | `/api/holdings/:id` | Update and delete |
+| GET | `/api/dashboard` | Totals, XIRR, allocation |
+
+Every route except signup and login needs a token, and each user can reach only their own data.
+
+## 🛡️ Security
+
+Password hashing, login rate limiting, Helmet headers, a restricted CORS origin and server-side validation.
+
+## 📁 Structure
+
+```
+familyfolio/
+├── client/src/    api · components · context · pages · utils
+└── server/        config · controllers · middleware · models · routes · utils
+```
+
+## 🗺️ Roadmap
+
+- Live mutual fund NAV
+- AI portfolio summary
+- Edit family member from the screen
+- Password reset and email verification
+
+## ⚠️ Note
+
+A portfolio project. Values are entered by hand, sample data is fictional, and nothing here is financial advice.
+
+---
+
+<div align="center">
+
+**Designed and built by Shama Parveen**
+
+[GitHub](https://github.com/shama21parveen) · [LinkedIn](https://linkedin.com/in/shama-parveen-956258229) · [Email](mailto:shama21parveen@gmail.com)
+
+</div>
