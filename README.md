@@ -14,7 +14,10 @@
 
 </div>
 
-<!-- Deploy ke baad: **Live demo:** https://your-app.vercel.app -->
+**🔗 [Live Demo](https://family-folio-omega.vercel.app/)** · **[API server](https://familyfolio.onrender.com/)**
+
+> Try **demo mode** to explore with sample data, no account needed. If signup or login is slow the first time, the free server may be waking up.
+
 <!-- Screenshot docs/ folder mein daal kar: ![Dashboard](docs/dashboard.png) -->
 
 ---
@@ -55,6 +58,14 @@ flowchart LR
 ## 🧮 How XIRR works here
 
 Money goes in on different dates, so a simple percentage can mislead. FamilyFolio treats each investment as money going out on its date and the total current value as money coming back today. It then finds the yearly rate that balances the two, using the bisection method (`utils/finance.js`).
+
+## ☁️ Deployment
+
+| Part | Hosted on |
+|---|---|
+| Frontend (React + Vite) | [Vercel](https://family-folio-omega.vercel.app/) |
+| Backend (Express API) | [Render](https://familyfolio.onrender.com/) |
+| Database | MongoDB Atlas |
 
 ## 🚀 Run it locally
 
