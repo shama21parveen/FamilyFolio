@@ -4,7 +4,7 @@
 
 ### Your family's wealth, in one clear view.
 
-*Papa's FD, Mummy's gold, your SIP: see it all on one dashboard.*
+*Papa's FD, Mummy's gold, your SIP: see it all on one dashboard. *
 
 ![React](https://img.shields.io/badge/React-18-0B1F33?logo=react)
 ![Node.js](https://img.shields.io/badge/Node.js-Express_5-0B1F33?logo=nodedotjs)
